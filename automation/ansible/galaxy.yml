@@ -1,0 +1,10 @@
+---
+namespace: "test_mitesh_ansible_rulebook"
+name: "automation"
+version: "1.0.0"
+readme: README.md
+authors:
+  - "miteshget mitsharm@redhat.com"
+description: "Starter collection for this project's custom Ansible automation."
+license: []
+repository: "https://github.com/rhpds/test-mitesh-ansible-rulebook"
