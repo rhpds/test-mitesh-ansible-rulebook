@@ -92,11 +92,26 @@ approval_checklist:
   content:
     prerequisites_verifiable: false
     assessment_strategy: ""
-    catalog_gap: ""
+    catalog_gap: "This design targets intermediate practitioners and focuses on the ansible-rulebook CLI (not the EDA Controller UI), offering deeper treatment of the Source → Condition → Action model and the ansible_eda.event payload variable for dynamic automation. The closest existing item covers the same three source plugins but is rated beginner difficulty — this design challenges practitioners who already write playbooks and want to extend into event-driven patterns."
     design_overview: ""
     module_summaries: []
-    rcars_overlap_pct: null
-    rcars_top_matches: []
+    rcars_overlap_pct: 100
+    rcars_top_matches:
+      - title: "Get started with Event-Driven Ansible and Ansible Rulebooks"
+        ci_name: "zt-ansiblebu.zt-ans-bu-eda-ansible-rulebook.prod"
+        url: "https://catalog.demo.redhat.com/catalog?item=zt-ansiblebu.zt-ans-bu-eda-ansible-rulebook.prod"
+        relevance_score: 100
+        why_it_fits: "This workshop directly covers the requested topics — webhook, Kafka, and URL Check source plugins from the ansible.eda collection — and teaches implementing event-driven automated remediation workflows using ansible-rulebook."
+      - title: "Event-Driven Ansible Controller Up and Running 2.5"
+        ci_name: "zt-ansiblebu.zt-ans-bu-eda-controller.prod"
+        url: "https://catalog.demo.redhat.com/catalog?item=zt-ansiblebu.zt-ans-bu-eda-controller.prod"
+        relevance_score: 76
+        why_it_fits: "This workshop covers EDA Controller, rulebook activations, and webhook configuration within AAP 2.5, aligning closely with event-driven automated remediation workflows."
+      - title: "Ansible Automation Platform Roadshow 03 - Operational Efficiency"
+        ci_name: "zt-ansiblebu.zt-ans-bu-roadshow03.prod"
+        url: "https://catalog.demo.redhat.com/catalog?item=zt-ansiblebu.zt-ans-bu-roadshow03.prod"
+        relevance_score: 69
+        why_it_fits: "This workshop covers EDA rulebook activations and automated remediation workflows, aligning closely with event-driven automation using ansible.eda."
     rejections: []
 
   infra:
