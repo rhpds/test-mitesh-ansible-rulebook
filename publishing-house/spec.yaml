@@ -26,7 +26,7 @@ spec:
     - "Demonstrate idempotency by re-running a playbook and confirming no unnecessary changes occur"
     - "Verify a planned configuration change using check mode before applying it to the device"
   modules:
-    - {id: "module-01", title: "Examine and Run an Ansible Playbook", duration_min: 20, status: in_progress}
+    - {id: "module-01", title: "Examine and Run an Ansible Playbook", duration_min: 20, status: complete}
     - {id: "module-02", title: "Validate Idempotency and Use Check Mode", duration_min: 20, status: not_started}
   # [{id, title, duration_min}] — written by intake Phase 4; id is stable (e.g. module-01)
   environment:
