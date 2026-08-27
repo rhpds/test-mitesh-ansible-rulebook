@@ -1,0 +1,10 @@
+site_name: 'Ansible Network Automation Basics: ansible-navigator with Cisco IOS-XE'
+docs_dir: publishing-house/spec
+nav:
+- Home: index.md
+- Design Spec: design.md
+- Modules:
+  - Module 1 - Playbook Run: modules/module-01-playbook-run.md
+  - Module 2 - Idempotency: modules/module-02-idempotency.md
+plugins:
+- techdocs-core
