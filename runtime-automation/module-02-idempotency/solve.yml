@@ -1,0 +1,8 @@
+---
+- name: Solve — Validate Idempotency and Use Check Mode
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Placeholder solve task
+      ansible.builtin.debug:
+        msg: "Solve step — replace with real automation"

@@ -1,0 +1,8 @@
+---
+- name: Validate — Validate Idempotency and Use Check Mode
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Placeholder validate task
+      ansible.builtin.debug:
+        msg: "Validate step — replace with real automation"
