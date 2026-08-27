@@ -1,0 +1,3 @@
+* xref:index.adoc[Lab Overview]
+* xref:module-01-playbook-run.adoc[Module 1: Examine and Run an Ansible Playbook]
+* xref:module-02-idempotency.adoc[Module 2: Validate Idempotency and Use Check Mode]
