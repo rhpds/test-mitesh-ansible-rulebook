@@ -1,0 +1,11 @@
+---
+lab:
+  name: "Ansible Network Automation Basics: ansible-navigator with Cisco IOS-XE"
+  shortname: "ansible-nav-cisco"
+  maintainer: "miteshget"
+  description: >-
+    Hands-on lab teaching Ansible practitioners how to run and validate playbooks
+    against a Cisco IOS-XE router using ansible-navigator from a VS Code environment.
+  git_ref:
+    production: main
+    development: main
