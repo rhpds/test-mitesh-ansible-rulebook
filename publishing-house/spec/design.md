@@ -1,4 +1,4 @@
-# Event-Driven Ansible Fundamentals: ansible-rulebook Source Plugin Patterns
+# Getting Started with Ansible Rulebooks
 
 <!-- This file is the design document for your lab or demo. -->
 <!-- Fill in each section below, or run /rhdp-publishing-house to have the intake skill help. -->
@@ -20,24 +20,30 @@ Participants will write and run three rulebooks, each using a progressively more
 
 ## Prerequisites
 
-- Experience writing Ansible playbooks (tasks, handlers, variables)
-- Basic Linux terminal familiarity (navigating directories, running commands)
+- Working knowledge of Ansible playbooks and inventory
+- Familiarity with YAML syntax
+- Basic Linux CLI comfort (curl, file operations)
 - Can the lab validate these automatically? No — trust-based; no automated prerequisite check
 
 ## Learning Objectives
 
-1. Create rulebooks that implement the Source → Condition → Action pattern using `ansible.eda` source plugins
-2. Configure the `ansible.eda.webhook` and `ansible.eda.kafka` source plugins to receive and filter live event data
-3. Automate playbook execution in response to events from an HTTP endpoint, a Kafka topic, and a URL health check
-4. Verify event-driven workflows by observing triggered playbook output in real time
+By completing this lab, participants will be able to:
+
+1. Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action
+2. Implement a basic rulebook workflow using the `ansible-rulebook` CLI and interpret its output
+3. Configure a webhook source plugin to receive and filter HTTP POST events
+4. Configure a Kafka source plugin to subscribe to an event stream topic and react to matching messages
+5. Configure a URL Check source plugin to continuously monitor web service availability
+6. Implement automated remediation playbooks triggered by rulebook conditions
+7. Integrate event payload data into triggered playbooks via the `ansible_eda.event` variable
 
 ## Content Type
 
-Lab (hands-on)
+Lab (zero-touch)
 
 ## Products & Technologies
 
-- Red Hat Ansible Automation Platform (Event-Driven Ansible / `ansible-rulebook` CLI)
+- Ansible Automation Platform
 - `ansible.eda` collection (source plugins: `webhook`, `kafka`, `url_check`)
 - Apache Kafka (upstream — running as a container in the lab environment)
 
