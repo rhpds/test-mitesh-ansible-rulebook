@@ -20,9 +20,13 @@ project:
   workflow_id: "d5f36f66-310a-4b80-9777-f8a8052daf64"
 
 spec:
-  title: ""
+  title: "Event-Driven Ansible Fundamentals: ansible-rulebook Source Plugin Patterns"
   learning_objectives: []
-  modules: []              # [{id, title, duration_min}] — written by intake Phase 4; id is stable (e.g. module-01)
+  modules:
+    - {id: "module-01", title: "Rulebook Basics & Webhook", duration_min: 20}
+    - {id: "module-02", title: "Kafka Integration", duration_min: 20}
+    - {id: "module-03", title: "URL Monitoring & Auto-Remediation", duration_min: 20}
+  # [{id, title, duration_min}] — written by intake Phase 4; id is stable (e.g. module-01)
   environment:
     platform: ""               # ocp | rhel-vms — determines which sizing fields apply
     topology: ""               # shared-cluster | per-student | cnv-pool
@@ -55,8 +59,8 @@ spec:
     external_services: []              # named external service dependencies e.g. [github.com]
     gpu_nodes: 0                       # number of GPU nodes (0 = none)
     gpu_type: ""                       # e.g. NVIDIA A100 40GB (required if gpu_nodes > 0)
-  duration_hours: null
-  audience: ""               # beginner | intermediate | advanced
+  duration_hours: 1
+  audience: "intermediate"               # beginner | intermediate | advanced
 
 development:
   automation:
