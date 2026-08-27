@@ -1,0 +1,39 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-mitesh-ansible-rulebook
+  title: test-mitesh-ansible-rulebook
+  description: This hands-on lab introduces learners to Event-Driven Ansible (EDA)
+    through the ansible-rulebook CLI. Participants work through three
+    progressively complex source plugin integrations, building an intuition for
+    the Source → Condition → Action model that drives automated remediation
+    workflows. By the end of the lab, learners can write and run rulebooks
+    against real event sources and observe automated playbook execution in
+    response to live events.
+  annotations:
+    ph.rhdp.io/content-type: lab
+    ph.rhdp.io/deployment-mode: rhdp_published
+    ph.rhdp.io/github-user: miteshget
+    ph.rhdp.io/owner: mitsharm@redhat.com
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: rhpds/test-mitesh-ansible-rulebook
+    ph.rhdp.io/created-at: 2026-08-27T07:27:31.049Z
+  tags:
+    - publishing-house
+    - lab
+    - rhdp-published
+  links:
+    - url: https://github.com/rhpds/test-mitesh-ansible-rulebook
+      title: Repository
+      icon: github
+    - url: https://devspaces.apps.ocpv-infra02.wdc07.infra.demo.redhat.com#https://github.com/rhpds/test-mitesh-ansible-rulebook
+      title: Open in DevSpaces
+      icon: catalog
+    - url: https://central-api-publishing-house.apps.ocpv-infra02.wdc07.infra.demo.redhat.com
+      title: Central
+      icon: dashboard
+spec:
+  type: content
+  lifecycle: experimental
+  owner: rhdp-team
+  system: publishing-house
