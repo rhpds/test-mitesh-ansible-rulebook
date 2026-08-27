@@ -93,8 +93,14 @@ approval_checklist:
     prerequisites_verifiable: false
     assessment_strategy: ""
     catalog_gap: "This design targets intermediate practitioners and focuses on the ansible-rulebook CLI (not the EDA Controller UI), offering deeper treatment of the Source → Condition → Action model and the ansible_eda.event payload variable for dynamic automation. The closest existing item covers the same three source plugins but is rated beginner difficulty — this design challenges practitioners who already write playbooks and want to extend into event-driven patterns."
-    design_overview: ""
-    module_summaries: []
+    design_overview: "Getting Started with Ansible Rulebooks bridges the gap between traditional playbook automation and event-driven workflows for practitioners who already write Ansible playbooks. Targeting intermediate Ansible practitioners, the lab teaches the Source → Condition → Action model using the ansible-rulebook CLI across three 20-minute modules — webhook, Kafka, and URL check — each building on the last and culminating in a fully automated remediation loop that fires without any manual trigger."
+    module_summaries:
+      - title: "Rulebook Basics & Webhook"
+        overview: "Introduces the Source → Condition → Action model and the ansible-rulebook CLI using the ansible.eda.webhook source plugin. Learners write a minimal rulebook, start a listener, send a test HTTP POST event with curl, and observe playbook execution from terminal output."
+      - title: "Kafka Integration"
+        overview: "Replaces the simple webhook with a live Apache Kafka broker using the ansible.eda.kafka source plugin. Learners subscribe to a pre-created topic, publish matching and non-matching messages, and confirm that dynamic event payload data surfaces inside triggered playbooks via the ansible_eda.event variable."
+      - title: "URL Monitoring & Auto-Remediation"
+        overview: "Introduces the ansible.eda.url_check polling source plugin in the lab's payoff scenario. Learners simulate a web server failure by deleting index.html, then observe the rulebook detect the non-200 response and restore the file automatically — no manual trigger required."
     rcars_overlap_pct: 100
     rcars_top_matches:
       - title: "Get started with Event-Driven Ansible and Ansible Rulebooks"
