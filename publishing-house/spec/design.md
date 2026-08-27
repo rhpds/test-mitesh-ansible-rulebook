@@ -1,4 +1,4 @@
-# [Project Title]
+# Event-Driven Ansible Fundamentals: ansible-rulebook Source Plugin Patterns
 
 <!-- This file is the design document for your lab or demo. -->
 <!-- Fill in each section below, or run /rhdp-publishing-house to have the intake skill help. -->
@@ -7,83 +7,86 @@
 
 ## Overview
 
-[2-3 sentences on what this lab or demo is and why it exists. Then a direct description of what participants will do — specific enough that someone reading this section immediately understands the content without interpretation. No flowery language. Example: "Participants will deploy a 3-tier application on OpenShift, configure autoscaling, and troubleshoot a simulated pod failure."]
+This lab teaches Ansible practitioners how to extend their automation into event-driven workflows using the `ansible-rulebook` CLI and the `ansible.eda` collection. It exists because most Ansible users know how to write playbooks but have no hands-on exposure to the Source → Condition → Action model that powers automated remediation.
+
+Participants will write and run three rulebooks, each using a progressively more complex event source: an HTTP webhook, a Kafka message stream, and a URL health check. By the final module, they will observe a fully automated remediation loop — a simulated web failure triggers detection and content restoration without manual intervention.
 
 ## Target Audience
 
-- **Role:** [Data scientists, platform engineers, developers, etc.]
-- **Experience level:** [Beginner, intermediate, or advanced]
-- **What they already know:** [Existing skills and knowledge]
-- **What they don't know:** [Skills this lab teaches]
+- **Role:** Ansible practitioners and automation engineers
+- **Experience level:** Intermediate
+- **What they already know:** Writing Ansible playbooks; basic Linux command-line usage
+- **What they don't know:** Event-driven Ansible, the `ansible-rulebook` CLI, source plugins, how to trigger playbooks from live event streams
 
 ## Prerequisites
 
-- [What the learner must know or have completed before starting]
-- [Can the lab validate these automatically? Yes/No — brief explanation]
-
-<!-- If no prerequisites, write "None" -->
+- Experience writing Ansible playbooks (tasks, handlers, variables)
+- Basic Linux terminal familiarity (navigating directories, running commands)
+- Can the lab validate these automatically? No — trust-based; no automated prerequisite check
 
 ## Learning Objectives
 
-1. [Action verb] [specific, measurable outcome]
-2. [Action verb] [specific, measurable outcome]
-3. [Action verb] [specific, measurable outcome]
-
-<!-- Scale to duration: up to 3 objectives per 45 min of content. Start with action verbs: Configure, Deploy, Create, Implement, Troubleshoot, Monitor, Scale. Each should be testable. NOT: Understand, Learn, Know. -->
+1. Create rulebooks that implement the Source → Condition → Action pattern using `ansible.eda` source plugins
+2. Configure the `ansible.eda.webhook` and `ansible.eda.kafka` source plugins to receive and filter live event data
+3. Automate playbook execution in response to events from an HTTP endpoint, a Kafka topic, and a URL health check
+4. Verify event-driven workflows by observing triggered playbook output in real time
 
 ## Content Type
 
-[Lab (hands-on) or Demo (presenter-led)]
+Lab (hands-on)
 
 ## Products & Technologies
 
-- [Official Red Hat product name with version if relevant]
-- [Additional products/technologies]
-
-<!-- Use official names: "Red Hat OpenShift", not "OpenShift". List upstream projects separately. -->
+- Red Hat Ansible Automation Platform (Event-Driven Ansible / `ansible-rulebook` CLI)
+- `ansible.eda` collection (source plugins: `webhook`, `kafka`, `url_check`)
+- Apache Kafka (upstream — running as a container in the lab environment)
 
 ## Module Map
 
 | Module | Title | Duration |
 |--------|-------|----------|
-| 1 | [Module title] | [XX min] |
-| 2 | [Module title] | [XX min] |
-| — | **Total hands-on** | **[X hours]** |
-| — | Intro / presentation | [~XX min] |
-| — | **Total lab** | **[~X hours]** |
+| 1 | Rulebook Basics & Webhook | 20 min |
+| 2 | Kafka Integration | 20 min |
+| 3 | URL Monitoring & Auto-Remediation | 20 min |
+| — | **Total hands-on** | **60 min** |
+| — | Intro / orientation | ~5 min |
+| — | **Total lab** | **~65 min** |
 
-<!-- Each module 10-30 min. Total: lab 1-4 hours, demo 15-45 min. Modules should build on each other. -->
+The three modules build on each other: Module 1 introduces the rulebook structure and a simple webhook trigger; Module 2 adds a real message broker and dynamic event data; Module 3 introduces a polling source and closes the loop with automated remediation — the most complex pattern and the payoff of the progression.
 
 ## Difficulty Level
 
-[Beginner, Intermediate, or Advanced]
+Intermediate
 
 ## Environment
 
-**Learner view:** [What exists when the lab starts — pre-deployed resources, what participants see and interact with. Be specific about cluster details.]
+**Learner view:** The lab opens in Showroom with three terminal tabs — `ansible-rulebook` (for running rulebooks), `terminal` (for sending test events and inspecting the environment), and `kafka` (connected to the Kafka broker via `oc rsh broker`). A Kafka broker is pre-deployed in an OpenShift namespace. A simple web server serving `index.html` is pre-deployed for Module 3. Learners do not need to install or configure the environment — they begin writing and running rulebooks immediately.
 
-**Automation needed:** [Yes/No]
-
-[If yes, list what automation must provision — operators, per-user resources, sample apps, data sets.]
+**Automation needed:** Yes — the following must be provisioned before the lab session begins:
+- Kafka broker deployed in an OpenShift namespace (accessible via `oc rsh broker`)
+- `ansible-rulebook` CLI and `ansible.eda` collection installed in the learner environment
+- A simple web server hosting `index.html` (used in Module 3 for the remediation scenario)
+- Showroom configured with the three terminal tabs
 
 ## Infrastructure Requirements
 
-- **Cloud provider:** [CNV (default), AWS, or Troshka (bare-metal/nested virt)]
-- **Cluster type:** [Multinode or SNO (Single Node OpenShift)]
-- **OCP version:** [e.g. 4.20 — minimum 4.20]
-- **Topology:** [Shared cluster, per-student, or CNV pool]
-- **Sizing:** [Node types and counts with resources — e.g., "3 control plane (16 CPU, 64GB RAM), 6 workers (8 CPU, 32GB RAM, 100GB disk)"]
-- **Automation approach:** [Ansible, GitOps (Helm + ArgoCD), or combo]
-- **AI/MaaS:** [None, MaaS (open-source model), MaaS (frontier model), or dedicated GPU — include justification if not "none"]
-- **External services:** [Named services — e.g., github.com, registry.access.redhat.com — or "None"]
-- **AAP version:** [e.g. 2.5 — only if AAP is in products; omit otherwise]
-- **Non-GA products:** [Product name + version, with access plan — or "None (all products are GA)"]
+- **Cloud provider:** TBD — confirmed in infrastructure phase
+- **Cluster type:** TBD — confirmed in infrastructure phase
+- **OCP version:** TBD — confirmed in infrastructure phase
+- **Topology:** TBD — confirmed in infrastructure phase
+- **Sizing:** TBD — confirmed in infrastructure phase
+- **Automation approach:** TBD — confirmed in infrastructure phase
+- **AI/MaaS:** TBD — confirmed in infrastructure phase
+- **External services:** TBD — confirmed in infrastructure phase
+- **AAP version:** TBD — confirmed in infrastructure phase
+- **Non-GA products:** TBD — confirmed in infrastructure phase
 
-<!-- Not all fields must be known at intake. "TBD, estimating ~X" is fine. -->
+## Assessment Strategy
 
-## Assessment Strategy (Optional)
+This is a Zero-Touch lab. Success verification is observation-based — learners confirm correct behavior by watching terminal output.
 
-<!-- Optional — skip this section for demos or classic labs without verification. -->
-<!-- Relevant for Zero-Touch labs with solve/validate buttons or labs with automated checks. -->
-
-[If applicable: how will we know the learner successfully completed each module? Per module: verification script, solve/validate button, visible result in the UI, or automated check.]
+| Module | Verification method |
+|--------|---------------------|
+| 1 — Rulebook Basics & Webhook | Learner observes playbook execution logged in the `ansible-rulebook` terminal after posting an HTTP event to the webhook endpoint |
+| 2 — Kafka Integration | Learner observes conditional playbook execution after publishing a matching message to the Kafka topic; dynamic event data appears in playbook output |
+| 3 — URL Monitoring & Auto-Remediation | Learner observes automated detection of the missing `index.html` and its restoration in the terminal — without any manual trigger |
