@@ -1,0 +1,13 @@
+name: modules
+title: "Ansible Network Automation Basics: ansible-navigator with Cisco IOS-XE"
+version: ~
+nav:
+  - modules/ROOT/nav.adoc
+
+asciidoc:
+  attributes:
+    experimental: true
+    page-pagination: true
+    guid: '%GUID%'
+    ssh_user: lab-user
+    ssh_password: changeme

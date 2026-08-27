@@ -1,0 +1,15 @@
+---
+antora:
+  name: modules
+  dir: www
+  modules:
+    - name: index
+      label: "Introduction"
+    - name: module-01-playbook-run
+      label: "Module 1: Examine and Run an Ansible Playbook"
+    - name: module-02-idempotency
+      label: "Module 2: Validate Idempotency and Use Check Mode"
+
+tabs:
+  - name: "VS Code"
+    url: /codeserver
