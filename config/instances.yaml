@@ -1,0 +1,25 @@
+---
+# Project Zero instance definitions.
+# See https://github.com/rhpds/lab_zero_touch_template for reference.
+containers: []
+virtualmachines:
+  - name: "devtools"
+    image: "devtools-ansible"
+    memory: "8G"
+    cores: 2
+    image_size: "20G"
+    tags:
+      - key: "AnsibleGroup"
+        value: "bastions"
+    networks:
+      - default
+  - name: "cisco"
+    image: "c8000v-rhdp-8g"
+    memory: "8G"
+    cores: 4
+    image_size: "10G"
+    tags:
+      - key: "AnsibleGroup"
+        value: "routers"
+    networks:
+      - default
