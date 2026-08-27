@@ -9,7 +9,7 @@
 
 This lab teaches Ansible practitioners how to extend their automation into event-driven workflows using the `ansible-rulebook` CLI and the `ansible.eda` collection. It exists because most Ansible users know how to write playbooks but have no hands-on exposure to the Source → Condition → Action model that powers automated remediation.
 
-Participants will write and run two rulebooks from a VS Code environment: an HTTP webhook that triggers a playbook on demand, and a URL health check that continuously polls a web endpoint and remediates failures automatically. By the final module, they will observe a fully automated remediation loop fire without any manual intervention.
+Participants begin by running an existing Ansible playbook against a Cisco IOS-XE router using `ansible-navigator`, reinforcing idempotency and the VS Code lab environment. They then write and run two EDA rulebooks: an HTTP webhook that triggers a playbook on demand, and a URL health check that continuously polls a web endpoint and remediates failures automatically. By the final module, they will observe a fully automated remediation loop fire without any manual intervention.
 
 ## Target Audience
 
@@ -29,11 +29,13 @@ Participants will write and run two rulebooks from a VS Code environment: an HTT
 
 By completing this lab, participants will be able to:
 
-1. Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action
-2. Implement a basic rulebook workflow using the `ansible-rulebook` CLI and interpret its output
-3. Configure a webhook source plugin to receive and filter HTTP POST events
-4. Configure a URL Check source plugin to continuously monitor web service availability
-5. Implement automated remediation playbooks triggered by rulebook conditions
+1. Deploy a playbook using `ansible-navigator` against a Cisco IOS-XE router and verify the result
+2. Demonstrate idempotency by re-running a playbook and confirming no unnecessary changes occur
+3. Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action
+4. Implement a basic rulebook workflow using the `ansible-rulebook` CLI and interpret its output
+5. Configure a webhook source plugin to receive and filter HTTP POST events
+6. Configure a URL Check source plugin to continuously monitor web service availability
+7. Implement automated remediation playbooks triggered by rulebook conditions
 
 ## Content Type
 
@@ -48,13 +50,14 @@ Lab (zero-touch)
 
 | Module | Title | Duration |
 |--------|-------|----------|
+| 0 | Ansible Playbook Basics with ansible-navigator | 20 min |
 | 1 | Rulebook Basics & Webhook | 20 min |
 | 2 | URL Monitoring & Auto-Remediation | 20 min |
-| — | **Total hands-on** | **40 min** |
+| — | **Total hands-on** | **60 min** |
 | — | Intro / orientation | ~5 min |
-| — | **Total lab** | **~45 min** |
+| — | **Total lab** | **~65 min** |
 
-The two modules build on each other: Module 1 introduces the rulebook structure and a simple webhook trigger; Module 2 introduces a polling source and closes the loop with automated remediation — the payoff of the progression.
+Module 0 orients learners to the VS Code + Cisco router environment using traditional Ansible before introducing EDA. Module 1 introduces the rulebook structure and a webhook trigger. Module 2 closes the loop with an automated remediation scenario — the payoff of the progression.
 
 ## Difficulty Level
 

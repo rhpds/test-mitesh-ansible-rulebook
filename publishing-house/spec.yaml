@@ -22,12 +22,15 @@ project:
 spec:
   title: "Getting Started with Ansible Rulebooks"
   learning_objectives:
+    - "Deploy a playbook using ansible-navigator against a Cisco IOS-XE router and verify the result"
+    - "Demonstrate idempotency by re-running a playbook and confirming no unnecessary changes occur"
     - "Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action"
     - "Implement a basic rulebook workflow using the ansible-rulebook CLI and interpret its output"
     - "Configure a webhook source plugin to receive and filter HTTP POST events"
     - "Configure a URL Check source plugin to continuously monitor web service availability"
     - "Implement automated remediation playbooks triggered by rulebook conditions"
   modules:
+    - {id: "module-00", title: "Ansible Playbook Basics with ansible-navigator", duration_min: 20, status: not_started}
     - {id: "module-01", title: "Rulebook Basics & Webhook", duration_min: 20, status: not_started}
     - {id: "module-03", title: "URL Monitoring & Auto-Remediation", duration_min: 20, status: not_started}
   # [{id, title, duration_min}] — written by intake Phase 4; id is stable (e.g. module-01)
@@ -92,8 +95,10 @@ approval_checklist:
     prerequisites_verifiable: false
     assessment_strategy: ""
     catalog_gap: "This design targets intermediate practitioners and focuses on the ansible-rulebook CLI (not the EDA Controller UI), offering deeper treatment of the Source → Condition → Action model and the ansible_eda.event payload variable for dynamic automation. The closest existing item covers the same three source plugins but is rated beginner difficulty — this design challenges practitioners who already write playbooks and want to extend into event-driven patterns."
-    design_overview: "Getting Started with Ansible Rulebooks bridges the gap between traditional playbook automation and event-driven workflows for practitioners who already write Ansible playbooks. Targeting intermediate Ansible practitioners, the lab teaches the Source → Condition → Action model using the ansible-rulebook CLI across two 20-minute modules — webhook and URL check — culminating in a fully automated remediation loop that fires without any manual trigger. Learners work from a VS Code environment against a pre-deployed Cisco Catalyst 8000v router."
+    design_overview: "Getting Started with Ansible Rulebooks bridges the gap between traditional playbook automation and event-driven workflows for practitioners who already write Ansible playbooks. Targeting intermediate Ansible practitioners, the lab opens with a prereq module covering ansible-navigator and idempotency against a Cisco IOS-XE router, then teaches the Source → Condition → Action model through webhook and URL check EDA rulebooks — culminating in an automated remediation loop. All work is done from a VS Code environment against a pre-deployed Cisco Catalyst 8000v."
     module_summaries:
+      - title: "Ansible Playbook Basics with ansible-navigator"
+        overview: "Orients learners to the VS Code + Cisco router environment using traditional Ansible. Learners run an existing playbook against the Cisco IOS-XE router, verify configuration via SSH, validate idempotency, and preview changes with check mode — establishing the foundation for the EDA modules."
       - title: "Rulebook Basics & Webhook"
         overview: "Introduces the Source → Condition → Action model and the ansible-rulebook CLI using the ansible.eda.webhook source plugin. Learners write a minimal rulebook, start a listener, send a test HTTP POST event with curl, and observe playbook execution from VS Code terminal output."
       - title: "URL Monitoring & Auto-Remediation"
