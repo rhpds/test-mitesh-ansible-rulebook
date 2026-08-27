@@ -9,7 +9,7 @@
 
 This lab teaches Ansible practitioners how to extend their automation into event-driven workflows using the `ansible-rulebook` CLI and the `ansible.eda` collection. It exists because most Ansible users know how to write playbooks but have no hands-on exposure to the Source → Condition → Action model that powers automated remediation.
 
-Participants begin by running an existing Ansible playbook against a Cisco IOS-XE router using `ansible-navigator`, reinforcing idempotency and the VS Code lab environment. They then write and run two EDA rulebooks: an HTTP webhook that triggers a playbook on demand, and a URL health check that continuously polls a web endpoint and remediates failures automatically. By the final module, they will observe a fully automated remediation loop fire without any manual intervention.
+Participants begin with two modules covering traditional Ansible against a Cisco IOS-XE router — running an existing playbook with `ansible-navigator`, verifying SNMP configuration via SSH, and validating idempotency using check mode. They then write and run two EDA rulebooks: an HTTP webhook that triggers a playbook on demand, and a URL health check that continuously polls a web endpoint and remediates failures automatically. All work is done from VS Code against a pre-deployed Cisco Catalyst 8000v.
 
 ## Target Audience
 
@@ -31,11 +31,12 @@ By completing this lab, participants will be able to:
 
 1. Deploy a playbook using `ansible-navigator` against a Cisco IOS-XE router and verify the result
 2. Demonstrate idempotency by re-running a playbook and confirming no unnecessary changes occur
-3. Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action
-4. Implement a basic rulebook workflow using the `ansible-rulebook` CLI and interpret its output
-5. Configure a webhook source plugin to receive and filter HTTP POST events
-6. Configure a URL Check source plugin to continuously monitor web service availability
-7. Implement automated remediation playbooks triggered by rulebook conditions
+3. Verify a planned configuration change using check mode before applying it to the device
+4. Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action
+5. Implement a basic rulebook workflow using the `ansible-rulebook` CLI and interpret its output
+6. Configure a webhook source plugin to receive and filter HTTP POST events
+7. Configure a URL Check source plugin to continuously monitor web service availability
+8. Implement automated remediation playbooks triggered by rulebook conditions
 
 ## Content Type
 
@@ -50,14 +51,15 @@ Lab (zero-touch)
 
 | Module | Title | Duration |
 |--------|-------|----------|
-| 0 | Ansible Playbook Basics with ansible-navigator | 20 min |
-| 1 | Rulebook Basics & Webhook | 20 min |
-| 2 | URL Monitoring & Auto-Remediation | 20 min |
-| — | **Total hands-on** | **60 min** |
+| 1 | Examine and Run an Ansible Playbook | 20 min |
+| 2 | Validate Idempotency and Use Check Mode | 20 min |
+| 3 | Rulebook Basics & Webhook | 20 min |
+| 4 | URL Monitoring & Auto-Remediation | 20 min |
+| — | **Total hands-on** | **80 min** |
 | — | Intro / orientation | ~5 min |
-| — | **Total lab** | **~65 min** |
+| — | **Total lab** | **~85 min** |
 
-Module 0 orients learners to the VS Code + Cisco router environment using traditional Ansible before introducing EDA. Module 1 introduces the rulebook structure and a webhook trigger. Module 2 closes the loop with an automated remediation scenario — the payoff of the progression.
+Modules 1–2 ground learners in traditional Ansible against the Cisco router (ansible-navigator, idempotency, check mode). Modules 3–4 introduce Event-Driven Ansible: Module 3 covers the rulebook structure with a webhook trigger; Module 4 closes the loop with an automated URL monitoring remediation — the payoff of the full progression.
 
 ## Difficulty Level
 
@@ -90,5 +92,7 @@ This is a Zero-Touch lab. Success verification is observation-based — learners
 
 | Module | Verification method |
 |--------|---------------------|
-| 1 — Rulebook Basics & Webhook | Learner observes playbook execution logged in the VS Code terminal after posting an HTTP event to the webhook endpoint |
-| 2 — URL Monitoring & Auto-Remediation | Learner observes automated detection of the missing `index.html` and its restoration — without any manual trigger |
+| 1 — Examine and Run an Ansible Playbook | Learner confirms `changed=1` in PLAY RECAP and verifies SNMP config on the Cisco router via `show running` |
+| 2 — Validate Idempotency and Use Check Mode | Learner confirms `changed=0` on re-run, previews new config with `--check -v`, then applies and verifies all three SNMP strings on the router |
+| 3 — Rulebook Basics & Webhook | Learner observes playbook execution logged in the VS Code terminal after posting an HTTP event to the webhook endpoint |
+| 4 — URL Monitoring & Auto-Remediation | Learner observes automated detection of the missing `index.html` and its restoration — without any manual trigger |
