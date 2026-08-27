@@ -9,7 +9,7 @@
 
 This lab teaches Ansible practitioners how to extend their automation into event-driven workflows using the `ansible-rulebook` CLI and the `ansible.eda` collection. It exists because most Ansible users know how to write playbooks but have no hands-on exposure to the Source → Condition → Action model that powers automated remediation.
 
-Participants will write and run three rulebooks, each using a progressively more complex event source: an HTTP webhook, a Kafka message stream, and a URL health check. By the final module, they will observe a fully automated remediation loop — a simulated web failure triggers detection and content restoration without manual intervention.
+Participants will write and run two rulebooks from a VS Code environment: an HTTP webhook that triggers a playbook on demand, and a URL health check that continuously polls a web endpoint and remediates failures automatically. By the final module, they will observe a fully automated remediation loop fire without any manual intervention.
 
 ## Target Audience
 
@@ -32,10 +32,8 @@ By completing this lab, participants will be able to:
 1. Demonstrate the three core components of an Ansible rulebook: Source, Condition, and Action
 2. Implement a basic rulebook workflow using the `ansible-rulebook` CLI and interpret its output
 3. Configure a webhook source plugin to receive and filter HTTP POST events
-4. Configure a Kafka source plugin to subscribe to an event stream topic and react to matching messages
-5. Configure a URL Check source plugin to continuously monitor web service availability
-6. Implement automated remediation playbooks triggered by rulebook conditions
-7. Integrate event payload data into triggered playbooks via the `ansible_eda.event` variable
+4. Configure a URL Check source plugin to continuously monitor web service availability
+5. Implement automated remediation playbooks triggered by rulebook conditions
 
 ## Content Type
 
@@ -43,22 +41,20 @@ Lab (zero-touch)
 
 ## Products & Technologies
 
-- Ansible Automation Platform
-- `ansible.eda` collection (source plugins: `webhook`, `kafka`, `url_check`)
-- Apache Kafka (upstream — running as a container in the lab environment)
+- `ansible-rulebook` CLI and `ansible.eda` collection (source plugins: `webhook`, `url_check`)
+- Cisco Catalyst 8000v (network device — pre-deployed as the lab target environment)
 
 ## Module Map
 
 | Module | Title | Duration |
 |--------|-------|----------|
 | 1 | Rulebook Basics & Webhook | 20 min |
-| 2 | Kafka Integration | 20 min |
-| 3 | URL Monitoring & Auto-Remediation | 20 min |
-| — | **Total hands-on** | **60 min** |
+| 2 | URL Monitoring & Auto-Remediation | 20 min |
+| — | **Total hands-on** | **40 min** |
 | — | Intro / orientation | ~5 min |
-| — | **Total lab** | **~65 min** |
+| — | **Total lab** | **~45 min** |
 
-The three modules build on each other: Module 1 introduces the rulebook structure and a simple webhook trigger; Module 2 adds a real message broker and dynamic event data; Module 3 introduces a polling source and closes the loop with automated remediation — the most complex pattern and the payoff of the progression.
+The two modules build on each other: Module 1 introduces the rulebook structure and a simple webhook trigger; Module 2 introduces a polling source and closes the loop with automated remediation — the payoff of the progression.
 
 ## Difficulty Level
 
@@ -66,26 +62,24 @@ Intermediate
 
 ## Environment
 
-**Learner view:** The lab opens in Showroom with three terminal tabs — `ansible-rulebook` (for running rulebooks), `terminal` (for sending test events and inspecting the environment), and `kafka` (connected to the Kafka broker via `oc rsh broker`). A Kafka broker is pre-deployed in an OpenShift namespace. A simple web server serving `index.html` is pre-deployed for Module 3. Learners do not need to install or configure the environment — they begin writing and running rulebooks immediately.
+**Learner view:** The lab environment consists of two VMs: a `devtools-ansible` VS Code instance where learners write and run rulebooks, and a Cisco Catalyst 8000v (`c8000v`) router available as a network device. The `ansible-rulebook` CLI and `ansible.eda` collection are pre-installed. A simple web server serving `index.html` is pre-deployed on the devtools VM and used as the remediation target in Module 2. Learners begin writing rulebooks immediately from VS Code.
 
 **Automation needed:** Yes — the following must be provisioned before the lab session begins:
-- Kafka broker deployed in an OpenShift namespace (accessible via `oc rsh broker`)
-- `ansible-rulebook` CLI and `ansible.eda` collection installed in the learner environment
-- A simple web server hosting `index.html` (used in Module 3 for the remediation scenario)
-- Showroom configured with the three terminal tabs
+- `devtools-ansible` VM with `ansible-rulebook` CLI and `ansible.eda` collection pre-installed
+- Cisco Catalyst 8000v VM (`c8000v-rhdp-8g`) pre-deployed and reachable from the devtools VM
+- A simple web server hosting `index.html` on the devtools VM (remediation target for Module 2)
 
 ## Infrastructure Requirements
 
-- **Cloud provider:** TBD — confirmed in infrastructure phase
-- **Cluster type:** TBD — confirmed in infrastructure phase
-- **OCP version:** TBD — confirmed in infrastructure phase
-- **Topology:** TBD — confirmed in infrastructure phase
-- **Sizing:** TBD — confirmed in infrastructure phase
-- **Automation approach:** TBD — confirmed in infrastructure phase
-- **AI/MaaS:** TBD — confirmed in infrastructure phase
-- **External services:** TBD — confirmed in infrastructure phase
-- **AAP version:** TBD — confirmed in infrastructure phase
-- **Non-GA products:** TBD — confirmed in infrastructure phase
+- **Cloud provider:** CNV
+- **Topology:** Per-student
+- **Per-student VMs:**
+  - `devtools-ansible` — 2 vCPU, 8GB RAM, 20Gi disk (VS Code learner environment with ansible-rulebook and ansible.eda pre-installed)
+  - `c8000v-rhdp-8g` — 4 vCPU, 8GB RAM, 10Gi disk (Cisco Catalyst 8000v router)
+- **Automation approach:** Ansible
+- **AI/MaaS:** None
+- **External services:** None
+- **Non-GA products:** None (all GA)
 
 ## Assessment Strategy
 
@@ -93,6 +87,5 @@ This is a Zero-Touch lab. Success verification is observation-based — learners
 
 | Module | Verification method |
 |--------|---------------------|
-| 1 — Rulebook Basics & Webhook | Learner observes playbook execution logged in the `ansible-rulebook` terminal after posting an HTTP event to the webhook endpoint |
-| 2 — Kafka Integration | Learner observes conditional playbook execution after publishing a matching message to the Kafka topic; dynamic event data appears in playbook output |
-| 3 — URL Monitoring & Auto-Remediation | Learner observes automated detection of the missing `index.html` and its restoration in the terminal — without any manual trigger |
+| 1 — Rulebook Basics & Webhook | Learner observes playbook execution logged in the VS Code terminal after posting an HTTP event to the webhook endpoint |
+| 2 — URL Monitoring & Auto-Remediation | Learner observes automated detection of the missing `index.html` and its restoration — without any manual trigger |
